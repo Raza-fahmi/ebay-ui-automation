@@ -1,0 +1,32 @@
+plugins {
+    id 'java'
+}
+
+group = 'com.qibimbing'
+version = '1.0-SNAPSHOT'
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+    // Selenium WebDriver
+    implementation 'org.seleniumhq.selenium:selenium-java:4.21.0'
+
+    // TestNG Testing Framework
+    testImplementation 'org.testng:testng:7.10.2'
+
+    // ExtentReports for beautiful reporting
+    implementation 'com.aventstack:extentreports:5.1.1'
+}
+
+test {
+    useTestNG() {
+        // Menghubungkan eksekusi gradle dengan file testng.xml
+        suites 'src/test/resources/testng.xml'
+    }
+    // Memastikan output test log muncul di konsol
+    testLogging {
+        events "passed", "skipped", "failed"
+    }
+}
